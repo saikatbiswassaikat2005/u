@@ -1,0 +1,71 @@
+/*
+Chrome:
+zh-CN
+en-US
+zh-TW
+ja
+
+IE
+zh-cn
+*/
+
+// get bl
+(function(){
+if(navigator.userAgent.indexOf('MSIE') != -1)
+{
+	var bl = navigator.userLanguage || navigator.browserLanguage;
+}
+else
+{
+	var bl = navigator.language;
+}
+bl = bl.toLowerCase();
+
+// pass id.prnasia.com temply
+if ( document.location.host == "id.prnasia.com") {
+	console.log("ignore language auto-redirection for id");
+	return;
+}
+
+
+//get ru
+var referrer_url = document.referrer;
+var pathname = document.location.pathname;
+referrer_url = referrer_url.toLowerCase();
+console.log("referrer: " + referrer_url);
+
+var location_href = '';
+
+if(	navigator.userAgent && (navigator.userAgent.toLowerCase().indexOf('spider') != -1 || navigator.userAgent.toLowerCase().indexOf('googlebot') != -1)){
+
+}
+else if(referrer_url.indexOf('prnasia.com') == -1 && pathname == '/')
+{
+	if(bl.indexOf('zh-cn') != -1) {location_href="https://www.prnasia.com/";}
+ 	else if(bl.indexOf('zh') != -1)  {location_href="https://hk.prnasia.com/";} 
+ 	else if(bl.indexOf('en') != -1)  {location_href="https://en.prnasia.com/"; }
+ 	else if(bl.indexOf('ja') != -1)  {location_href="https://jp.prnasia.com/"; }
+ 	else if(bl.indexOf('ko') != -1)  {location_href="https://kr.prnasia.com/"; }
+ 	else if(bl.indexOf('vi') != -1)  {location_href="https://vn.prnasia.com/"; }
+ 	else if(bl.indexOf('id') != -1)  {location_href="https://id.prnasia.com/"; }
+ 	else {location_href="https://en.prnasia.com/"; }
+}
+else
+{
+	
+}
+
+
+
+if(location_href != '')  
+{
+	window.location.href = location_href;
+	//window.event.returnValue = false;
+}
+//$('#browser-lang').html(bl+'<br>'+location_href);
+})();
+
+
+
+
+
